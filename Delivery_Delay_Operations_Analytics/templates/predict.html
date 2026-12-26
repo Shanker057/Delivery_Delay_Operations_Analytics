@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Delay Prediction</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 25px 35px;
+        }
+
+        header h1 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #cbd5e1;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            color: #172554;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input, select {
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+            width: 100%;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #eff6ff;
+            border-left: 5px solid #2563eb;
+            border-radius: 8px;
+        }
+
+        .result h3 {
+            margin-bottom: 10px;
+        }
+
+        .result p {
+            margin-top: 8px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media(max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                margin: 15px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Delivery Delay Risk Prediction</h1>
+    <p>Predict whether a delivery is likely to be delayed</p>
+</header>
+
+<div class="container">
+
+    <h2>Enter Delivery Information</h2>
+
+    <form action="/predict" method="POST">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Carrier Name</label>
+                <select name="carrier_name" required>
+                    <option value="Duma Riders">Duma Riders</option>
+                    <option value="Kifaru Couriers">Kifaru Couriers</option>
+                    <option value="Pwani Express">Pwani Express</option>
+                    <option value="Safiri Parcels">Safiri Parcels</option>
+                    <option value="Tembo Freight">Tembo Freight</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Service Type</label>
+                <select name="service_type" required>
+                    <option value="National road courier (economy)">
+                        National road courier (economy)
+                    </option>
+                    <option value="National road courier">
+                        National road courier
+                    </option>
+                    <option value="Regional courier">
+                        Regional courier
+                    </option>
+                    <option value="Express delivery">
+                        Express delivery
+                    </option>
+                    <option value="Local delivery">
+                        Local delivery
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Seller County</label>
+                <select name="county_seller" required>
+                    <option value="Nairobi">Nairobi</option>
+                    <option value="Mombasa">Mombasa</option>
+                    <option value="Kisumu">Kisumu</option>
+                    <option value="Nakuru">Nakuru</option>
+                    <option value="Uasin Gishu">Uasin Gishu</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Product Category</label>
+                <select name="main_category" required>
+                    <option value="Baby & Kids">Baby & Kids</option>
+                    <option value="Beauty & Personal Care">Beauty & Personal Care</option>
+                    <option value="Books & Stationery">Books & Stationery</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Fashion">Fashion</option>
+                    <option value="Groceries">Groceries</option>
+                    <option value="Hardware & Tools">Hardware & Tools</option>
+                    <option value="Home & Kitchen">Home & Kitchen</option>
+                    <option value="Phones & Accessories">Phones & Accessories</option>
+                    <option value="Sports & Outdoors">Sports & Outdoors</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Total Items</label>
+                <input type="number" name="total_items"
+                       min="1" step="1" value="2" required>
+            </div>
+
+            <div class="form-group">
+                <label>Order Value (KES)</label>
+                <input type="number" name="total_order_value_kes"
+                       min="0" step="0.01" value="2500" required>
+            </div>
+
+            <div class="form-group">
+                <label>Delivery Fee (KES)</label>
+                <input type="number" name="delivery_fee_kes"
+                       min="0" step="0.01" value="300" required>
+            </div>
+
+            <div class="form-group">
+                <label>Purchase Day</label>
+                <select name="purchase_day" required>
+                    <option value="0">Monday</option>
+                    <option value="1">Tuesday</option>
+                    <option value="2">Wednesday</option>
+                    <option value="3">Thursday</option>
+                    <option value="4">Friday</option>
+                    <option value="5">Saturday</option>
+                    <option value="6">Sunday</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Purchase Month</label>
+                <select name="purchase_month" required>
+                    <option value="1">January</option>
+                    <option value="2">February</option>
+                    <option value="3">March</option>
+                    <option value="4">April</option>
+                    <option value="5">May</option>
+                    <option value="6">June</option>
+                    <option value="7">July</option>
+                    <option value="8">August</option>
+                    <option value="9">September</option>
+                    <option value="10">October</option>
+                    <option value="11">November</option>
+                    <option value="12">December</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Dispatch Days</label>
+                <input type="number" name="dispatch_days"
+                       min="0" step="0.1" value="1" required>
+            </div>
+
+        </div>
+
+        <button type="submit">Predict Delivery Risk</button>
+
+    </form>
+
+    {% if prediction %}
+
+    <div class="result">
+        <h3>Prediction Result</h3>
+
+        <h2>{{ prediction }}</h2>
+
+        <p>
+            Delay Probability:
+            <strong>{{ probability }}%</strong>
+        </p>
+    </div>
+
+    {% endif %}
+
+    <a href="/" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

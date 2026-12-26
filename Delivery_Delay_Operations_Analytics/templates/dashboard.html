@@ -1,0 +1,362 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Operations Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 25px 35px;
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #cbd5e1;
+        }
+
+        .container {
+            padding: 30px;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .section-title {
+            margin: 30px 0 18px;
+            font-size: 21px;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .card h3 {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .card h2 {
+            font-size: 27px;
+            color: #172554;
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .chart-card h3 {
+            margin-bottom: 15px;
+        }
+
+        .chart-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .insight-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 18px;
+        }
+
+        .insight-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            border-left: 5px solid #2563eb;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .insight-card h3 {
+            margin-bottom: 12px;
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        .insight-card p {
+            font-size: 20px;
+            font-weight: bold;
+            color: #172554;
+        }
+
+        .predict-button {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 12px 22px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        .predict-button:hover {
+            background: #1d4ed8;
+        }
+
+        .recommendations {
+            margin: 35px 0;
+        }
+
+        .recommendations h2 {
+            margin-bottom: 20px;
+            font-size: 21px;
+        }
+
+        .recommendation-card {
+            background: white;
+            padding: 18px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #3498db;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .recommendation-card h3 {
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+
+        .recommendation-card p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Delivery Delay & Operations Analytics</h1>
+    <p>Logistics Performance Monitoring Dashboard</p>
+</header>
+
+<div class="container">
+
+    <a href="/predict" class="predict-button">
+        Go to Delay Prediction
+    </a>
+
+    <h2 class="section-title">Delivery Performance Overview</h2>
+
+    <div class="kpi-grid">
+
+        <div class="card">
+            <h3>Total Orders</h3>
+            <h2>{{ total_orders }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>On-Time Deliveries</h3>
+            <h2>{{ on_time_orders }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Delayed Deliveries</h3>
+            <h2>{{ delayed_orders }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>On-Time Rate</h3>
+            <h2>{{ on_time_rate }}%</h2>
+        </div>
+
+        <div class="card">
+            <h3>Delay Rate</h3>
+            <h2>{{ delay_rate }}%</h2>
+        </div>
+
+        <div class="card">
+            <h3>Average Delay</h3>
+            <h2>{{ average_delay }} Days</h2>
+        </div>
+
+        <div class="card">
+            <h3>Not Delivered</h3>
+            <h2>{{ not_delivered }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Missing Delivery Dates</h3>
+            <h2>{{ missing_dates }}</h2>
+        </div>
+
+    </div>
+
+    <h2 class="section-title">Delivery Delay Analysis</h2>
+
+    <div class="charts-grid">
+
+        <div class="chart-card">
+            <h3>Delay Rate by Carrier</h3>
+            <img src="{{ url_for('static', filename=charts.carrier) }}">
+        </div>
+
+        <div class="chart-card">
+            <h3>Delay Rate by Seller County</h3>
+            <img src="{{ url_for('static', filename=charts.county) }}">
+        </div>
+
+        <div class="chart-card">
+            <h3>Delay Rate by Product Category</h3>
+            <img src="{{ url_for('static', filename=charts.category) }}">
+        </div>
+
+        <div class="chart-card">
+            <h3>Delay Rate by Day of Week</h3>
+            <img src="{{ url_for('static', filename=charts.day) }}">
+        </div>
+
+        <div class="chart-card">
+            <h3>Delay Rate by Month</h3>
+            <img src="{{ url_for('static', filename=charts.month) }}">
+        </div>
+
+    </div>
+
+    <h2 class="section-title">Operational Hotspots</h2>
+
+    <div class="insight-grid">
+
+        <div class="insight-card">
+            <h3>Highest Delay Carrier</h3>
+            <p>{{ worst_carrier.carrier_name }}</p>
+            <p>{{ "%.2f"|format(worst_carrier.delay_rate) }}% Delay Rate</p>
+        </div>
+
+        <div class="insight-card">
+            <h3>Highest Delay Seller County</h3>
+            <p>{{ worst_county.county_seller }}</p>
+            <p>{{ "%.2f"|format(worst_county.delay_rate) }}% Delay Rate</p>
+        </div>
+
+        <div class="insight-card">
+            <h3>Highest Delay Product Category</h3>
+            <p>{{ worst_category.product_category }}</p>
+            <p>{{ "%.2f"|format(worst_category.delay_rate) }}% Delay Rate</p>
+        </div>
+
+    </div>
+
+    <!-- OPERATIONAL RECOMMENDATIONS -->
+
+    <section class="recommendations">
+
+        <h2 class="section-title">
+            Prioritized Operational Recommendations
+        </h2>
+
+        <div class="recommendation-card">
+            <h3>1. Improve Carrier Performance</h3>
+            <p>
+                Tembo Freight has the highest delay rate of 43.98%.
+                Investigate its delivery operations and consider
+                shifting suitable orders to better-performing carriers.
+            </p>
+        </div>
+
+        <div class="recommendation-card">
+            <h3>2. Investigate Location-Based Delays</h3>
+            <p>
+                Nakuru has the highest seller-county delay rate of 30.90%.
+                Investigate dispatch and transportation challenges
+                affecting deliveries from this area.
+            </p>
+        </div>
+
+        <div class="recommendation-card">
+            <h3>3. Improve Product Handling</h3>
+            <p>
+                Beauty and Personal Care has a delay rate of 37.66%,
+                followed by Electronics at 32.40%.
+                Review packaging, handling and dispatch processes.
+            </p>
+        </div>
+
+        <div class="recommendation-card">
+            <h3>4. Prepare for Seasonal Demand</h3>
+            <p>
+                December has a delay rate of 41.39%, while November
+                has 27.75%. Increase staffing, carrier capacity
+                and dispatch readiness during these periods.
+            </p>
+        </div>
+
+        <div class="recommendation-card">
+            <h3>5. Monitor Weekly Delivery Performance</h3>
+            <p>
+                Delay rates are relatively similar across weekdays.
+                Continue monitoring daily operations to identify
+                unexpected changes in delivery performance.
+            </p>
+        </div>
+
+    </section>
+
+</div>
+
+<footer>
+    <p>Delivery Delay & Operations Analytics | Data Science Project</p>
+</footer>
+
+</body>
+</html>

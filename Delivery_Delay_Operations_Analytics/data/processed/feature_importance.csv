@@ -1,0 +1,32 @@
+feature,importance
+num__dispatch_days,0.4488462037625957
+cat__service_type_National road courier (economy),0.22760120832249003
+num__delivery_fee_kes,0.18729200732620377
+num__purchase_month,0.13104953013757334
+cat__carrier_name_Tembo Freight,0.003053192440849569
+cat__county_seller_Mombasa,0.0015258461691431146
+cat__carrier_name_Safiri Parcels,0.00043614352281473427
+num__purchase_day,0.00019220895320770396
+num__total_order_value_kes,3.6593651220577515e-06
+cat__carrier_name_Duma Riders,0.0
+num__total_items,0.0
+cat__service_type_Coast and national road courier,0.0
+cat__service_type_Motorbike same-day and next-day (Nairobi metro),0.0
+cat__carrier_name_Pwani Express,0.0
+cat__carrier_name_Kifaru Couriers,0.0
+cat__service_type_National road courier,0.0
+cat__service_type_National road and matatu parcel service,0.0
+cat__county_seller_Kisumu,0.0
+cat__county_seller_Nairobi,0.0
+cat__county_seller_Nakuru,0.0
+cat__county_seller_Uasin Gishu,0.0
+cat__main_category_Baby & Kids,0.0
+cat__main_category_Beauty & Personal Care,0.0
+cat__main_category_Books & Stationery,0.0
+cat__main_category_Electronics,0.0
+cat__main_category_Fashion,0.0
+cat__main_category_Groceries,0.0
+cat__main_category_Hardware & Tools,0.0
+cat__main_category_Home & Kitchen,0.0
+cat__main_category_Phones & Accessories,0.0
+cat__main_category_Sports & Outdoors,0.0
